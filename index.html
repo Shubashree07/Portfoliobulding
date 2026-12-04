@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Shuba Shree G J - B.Tech CSE Student at REVA University">
-<title>Shuba Shree G J | Portfolio</title>
+<title>Shuba Shree G J | Personal Portfolio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,7 @@
     --text: #f5f5fa;
     --muted: #a5abc0;
     --border: rgba(155,108,255,0.22);
+    --transition: 0.3s ease;
 }
 
 * {
@@ -64,7 +65,7 @@ header {
 }
 
 nav {
-    min-height: 75px;
+    min-height: 76px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -78,15 +79,16 @@ nav {
 
 .nav-links {
     display: flex;
-    gap: 30px;
     align-items: center;
+    gap: 28px;
     list-style: none;
 }
 
 .nav-links a {
     color: var(--muted);
     font-size: 14px;
-    transition: 0.3s;
+    font-weight: 500;
+    transition: color var(--transition);
 }
 
 .nav-links a:hover,
@@ -96,10 +98,10 @@ nav {
 
 .menu-toggle {
     display: none;
-    background: none;
+    background: transparent;
     border: 1px solid var(--border);
     color: white;
-    font-size: 25px;
+    font-size: 24px;
     padding: 4px 12px;
     border-radius: 7px;
     cursor: pointer;
@@ -131,7 +133,7 @@ nav {
     position: relative;
     z-index: 1;
     max-width: 800px;
-    animation: fadeUp 1s ease;
+    animation: fadeUp 0.9s ease;
 }
 
 .hero-tag {
@@ -162,18 +164,24 @@ nav {
 .hero p {
     color: var(--muted);
     max-width: 650px;
-    font-size: 17px;
+    font-size: 16px;
     margin-bottom: 30px;
 }
+
+/* BUTTONS */
 
 .btn {
     display: inline-block;
     padding: 13px 27px;
     background: var(--purple);
     color: white;
+    border: 1px solid var(--purple);
     border-radius: 8px;
+    font-size: 14px;
     font-weight: 600;
-    transition: 0.3s;
+    transition: transform var(--transition),
+                background var(--transition),
+                box-shadow var(--transition);
 }
 
 .btn:hover {
@@ -188,31 +196,55 @@ nav {
     margin-left: 12px;
 }
 
+.btn-outline:hover {
+    background: var(--purple);
+}
+
 /* GENERAL SECTIONS */
 
 section {
-    padding: 100px 0;
+    padding: 95px 0;
 }
 
 .section-heading {
-    margin-bottom: 45px;
+    margin-bottom: 42px;
+    animation: fadeUp 0.7s ease both;
 }
 
 .section-heading span {
     color: var(--purple);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
 
 .section-heading h2 {
-    font-size: clamp(30px,4vw,42px);
+    font-size: clamp(29px,4vw,40px);
+    line-height: 1.3;
     margin-top: 8px;
+    display: inline-block;
+    position: relative;
+}
+
+.section-heading h2::after {
+    content: "";
+    display: block;
+    height: 3px;
+    width: 48px;
+    margin-top: 9px;
+    border-radius: 5px;
+    background: var(--purple);
+    transition: width 0.4s ease;
+}
+
+.section-heading:hover h2::after {
+    width: 85px;
 }
 
 .section-heading p {
     color: var(--muted);
+    font-size: 14px;
     margin-top: 10px;
 }
 
@@ -220,14 +252,19 @@ section {
 
 .about-grid {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 45px;
-    align-items: center;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: stretch;
+}
+
+.about-text {
+    padding: 10px 0;
 }
 
 .about-text p {
     color: var(--muted);
-    margin-bottom: 18px;
+    font-size: 15px;
+    margin-bottom: 20px;
 }
 
 .about-card {
@@ -235,26 +272,45 @@ section {
     border: 1px solid var(--border);
     padding: 30px;
     border-radius: 15px;
+    transition: border-color var(--transition),
+                transform var(--transition);
+}
+
+.about-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-4px);
+}
+
+.about-card h3 {
+    font-size: 19px;
+    margin-bottom: 20px;
+    color: var(--light-purple);
 }
 
 .info-item {
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    gap: 12px;
     padding: 13px 0;
     border-bottom: 1px solid var(--border);
+    align-items: start;
 }
 
 .info-item:last-child {
-    border: none;
+    border-bottom: none;
 }
 
 .info-item strong {
-    display: block;
     color: var(--light-purple);
-    font-size: 13px;
-    margin-bottom: 3px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding-top: 2px;
 }
 
 .info-item p {
-    font-size: 15px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
     overflow-wrap: anywhere;
 }
 
@@ -263,7 +319,7 @@ section {
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 25px;
+    gap: 24px;
     align-items: stretch;
 }
 
@@ -271,15 +327,15 @@ section {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 15px;
-    padding: 30px;
+    padding: 28px;
     display: flex;
     flex-direction: column;
-    min-height: 330px;
+    min-height: 325px;
+    transition: transform var(--transition),
+                border-color var(--transition),
+                box-shadow var(--transition);
     position: relative;
     overflow: hidden;
-    transition: transform 0.3s ease,
-                border-color 0.3s ease,
-                box-shadow 0.3s ease;
 }
 
 .project-card::before {
@@ -292,13 +348,13 @@ section {
     background: linear-gradient(90deg,var(--purple),#d7baff);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.3s ease;
+    transition: transform 0.4s ease;
 }
 
 .project-card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-6px);
     border-color: var(--purple);
-    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
 }
 
 .project-card:hover::before {
@@ -307,22 +363,22 @@ section {
 
 .project-number {
     color: var(--purple);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
-    margin-bottom: 15px;
+    margin-bottom: 14px;
 }
 
 .project-card h3 {
-    font-size: 20px;
+    font-size: 19px;
     line-height: 1.4;
-    margin-bottom: 13px;
+    margin-bottom: 12px;
 }
 
 .project-card p {
     color: var(--muted);
     font-size: 14px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
 .project-tags {
@@ -330,7 +386,7 @@ section {
     flex-wrap: wrap;
     gap: 8px;
     margin-top: auto;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
 .project-tags span {
@@ -346,10 +402,10 @@ section {
     color: var(--light-purple);
     font-size: 14px;
     font-weight: 600;
+    transition: color var(--transition), gap var(--transition);
     display: inline-flex;
-    align-items: center;
     gap: 7px;
-    transition: 0.3s;
+    align-items: center;
 }
 
 .project-link:hover {
@@ -358,7 +414,7 @@ section {
 }
 
 .extra-project-link {
-    margin-top: 30px;
+    margin-top: 25px;
 }
 
 /* SKILLS */
@@ -374,7 +430,8 @@ section {
     border: 1px solid var(--border);
     padding: 27px;
     border-radius: 14px;
-    transition: 0.3s;
+    transition: transform var(--transition),
+                border-color var(--transition);
 }
 
 .skill-box:hover {
@@ -383,7 +440,8 @@ section {
 }
 
 .skill-box h3 {
-    margin-bottom: 18px;
+    font-size: 17px;
+    margin-bottom: 17px;
     color: var(--light-purple);
 }
 
@@ -394,12 +452,12 @@ section {
 }
 
 .skill-list span {
-    padding: 9px 15px;
+    padding: 8px 14px;
     border: 1px solid var(--border);
     background: rgba(155,108,255,0.07);
     border-radius: 7px;
     font-size: 13px;
-    transition: 0.3s;
+    transition: background var(--transition);
 }
 
 .skill-list span:hover {
@@ -413,10 +471,16 @@ section {
     border: 1px solid var(--border);
     border-radius: 15px;
     padding: 35px;
+    transition: border-color var(--transition);
+}
+
+.goals-card:hover {
+    border-color: var(--purple);
 }
 
 .goals-card p {
     color: var(--muted);
+    font-size: 15px;
     max-width: 850px;
 }
 
@@ -426,39 +490,42 @@ section {
     background: linear-gradient(135deg,#17142b,#11162a);
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 45px 35px;
+    padding: 40px 30px;
     text-align: center;
 }
 
 .contact-content h2 {
-    font-size: 30px;
+    font-size: 27px;
 }
 
-.contact-content p {
+.contact-content > p {
     color: var(--muted);
-    margin: 12px auto 30px;
+    font-size: 14px;
+    margin: 12px auto 28px;
     max-width: 650px;
 }
 
 .contact-links {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 16px;
+    gap: 15px;
     max-width: 750px;
     margin: auto;
 }
 
 .contact-link {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    text-align: left;
+    align-items: center;
     gap: 12px;
-    padding: 20px;
+    text-align: left;
+    padding: 19px;
     background: rgba(155,108,255,0.08);
     border: 1px solid var(--border);
     border-radius: 12px;
-    transition: 0.3s;
+    transition: transform var(--transition),
+                background var(--transition),
+                border-color var(--transition);
 }
 
 .contact-link:hover {
@@ -470,14 +537,14 @@ section {
 .contact-link strong {
     display: block;
     color: var(--text);
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .contact-link small {
     display: block;
     color: var(--muted);
     font-size: 12px;
-    margin-top: 3px;
+    margin-top: 4px;
     overflow-wrap: anywhere;
 }
 
@@ -495,7 +562,7 @@ section {
 
 .profile-highlight strong {
     color: var(--light-purple);
-    font-size: 17px;
+    font-size: 16px;
 }
 
 /* FOOTER */
@@ -517,7 +584,7 @@ footer span {
 @keyframes fadeUp {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(22px);
     }
     to {
         opacity: 1;
@@ -528,26 +595,22 @@ footer span {
 /* TABLET */
 
 @media(max-width:850px) {
+    .container {
+        width: 90%;
+    }
+
     .nav-links {
-        gap: 17px;
+        gap: 15px;
     }
 
     .about-grid {
         grid-template-columns: 1fr;
     }
-
-    .project-card {
-        min-height: 350px;
-    }
 }
 
-/* MOBILE NAVIGATION */
+/* MOBILE */
 
 @media(max-width:650px) {
-    .container {
-        width: 90%;
-    }
-
     nav {
         min-height: 70px;
         position: relative;
@@ -563,9 +626,9 @@ footer span {
         top: 70px;
         left: -5.5%;
         width: 111%;
-        padding: 18px 5%;
         background: #11162a;
         border-bottom: 1px solid var(--border);
+        padding: 12px 5%;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
@@ -581,7 +644,7 @@ footer span {
 
     .nav-links a {
         display: block;
-        padding: 12px 5px;
+        padding: 11px 5px;
         font-size: 14px;
     }
 
@@ -590,7 +653,7 @@ footer span {
     }
 
     .hero p {
-        font-size: 15px;
+        font-size: 14px;
     }
 
     section {
@@ -619,27 +682,42 @@ footer span {
         margin-left: 0;
         margin-top: 12px;
     }
+
+    .info-item {
+        grid-template-columns: 105px 1fr;
+    }
 }
 
 /* SMALL MOBILE */
 
 @media(max-width:380px) {
     .hero h1 {
-        font-size: 38px;
+        font-size: 36px;
     }
 
     .section-heading h2 {
-        font-size: 29px;
+        font-size: 28px;
     }
 
+    .about-card,
     .project-card,
-    .skill-box,
-    .about-card {
-        padding: 22px;
+    .skill-box {
+        padding: 21px;
+    }
+
+    .info-item {
+        grid-template-columns: 1fr;
+        gap: 3px;
     }
 }
 
 /* ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--light-purple);
+    outline-offset: 4px;
+}
 
 @media(prefers-reduced-motion:reduce) {
     *,
@@ -715,22 +793,24 @@ footer span {
         <div class="section-heading">
             <span>Introduction</span>
             <h2>About Me</h2>
-            <p>Get to know my academic journey and interests.</p>
+            <p>My academic background, interests and learning journey.</p>
         </div>
 
         <div class="about-grid">
 
             <div class="about-text">
+
                 <p>
-                    I am a third-semester Computer Science and Engineering
-                    student at REVA University. I am interested in
-                    programming, software development, problem-solving,
-                    and emerging technologies.
+                    Hello! I am Shuba Shree G J, a third-semester
+                    Computer Science and Engineering student at
+                    REVA University.
                 </p>
 
                 <p>
-                    I enjoy learning new concepts and applying them
-                    through practical projects, collaborative activities,
+                    I am interested in programming, software development,
+                    problem-solving, and emerging technologies. I enjoy
+                    learning new concepts and applying them through
+                    practical projects, collaborative activities,
                     and coding challenges.
                 </p>
 
@@ -740,18 +820,17 @@ footer span {
                     collaborative development, and algorithmic
                     problem-solving.
                 </p>
+
             </div>
 
+            <!-- ACADEMIC INFORMATION -->
             <div class="about-card">
+
+                <h3>Academic Information</h3>
 
                 <div class="info-item">
                     <strong>NAME</strong>
                     <p>Shuba Shree G J</p>
-                </div>
-
-                <div class="info-item">
-                    <strong>PROGRAMME</strong>
-                    <p>B.Tech Computer Science and Engineering</p>
                 </div>
 
                 <div class="info-item">
@@ -760,21 +839,27 @@ footer span {
                 </div>
 
                 <div class="info-item">
+                    <strong>PROGRAMME</strong>
+                    <p>B.Tech – Computer Science and Engineering</p>
+                </div>
+
+                <div class="info-item">
                     <strong>SEMESTER</strong>
                     <p>3rd Semester</p>
                 </div>
 
                 <div class="info-item">
-                    <strong>INSTITUTION</strong>
+                    <strong>UNIVERSITY</strong>
                     <p>REVA University</p>
                 </div>
 
                 <div class="info-item">
-                    <strong>GITHUB USERNAME</strong>
+                    <strong>GITHUB</strong>
                     <p>Shubashree07</p>
                 </div>
 
             </div>
+
         </div>
     </div>
 </section>
@@ -787,14 +872,15 @@ footer span {
             <span>My Work</span>
             <h2>Activities & Projects</h2>
             <p>
-                Practical learning, programming practice, and
-                collaborative development.
+                Practical learning, programming practice,
+                and collaborative development.
             </p>
         </div>
 
         <div class="projects-grid">
 
             <div class="project-card">
+
                 <div class="project-number">ACTIVITY 01</div>
 
                 <h3>Development Environment Setup</h3>
@@ -817,9 +903,11 @@ footer span {
                    target="_blank" rel="noopener noreferrer">
                     View Repository →
                 </a>
+
             </div>
 
             <div class="project-card">
+
                 <div class="project-number">ACTIVITY 02</div>
 
                 <h3>Git and GitHub</h3>
@@ -841,9 +929,11 @@ footer span {
                    target="_blank" rel="noopener noreferrer">
                     View GitHub →
                 </a>
+
             </div>
 
             <div class="project-card">
+
                 <div class="project-number">ACTIVITY 03</div>
 
                 <h3>GitLens and Live Share</h3>
@@ -866,9 +956,11 @@ footer span {
                    target="_blank" rel="noopener noreferrer">
                     View GitHub →
                 </a>
+
             </div>
 
             <div class="project-card">
+
                 <div class="project-number">ACTIVITY 04</div>
 
                 <h3>Programming Practice</h3>
@@ -891,6 +983,7 @@ footer span {
                    target="_blank" rel="noopener noreferrer">
                     LeetCode Solutions →
                 </a>
+
             </div>
 
         </div>
@@ -980,6 +1073,8 @@ footer span {
                 projects, and become confident in solving real-world
                 technical problems. I am particularly interested in
                 software development and full-stack development.
+                I aim to continuously learn, improve my technical
+                knowledge, and explore new technologies.
             </p>
         </div>
 
@@ -1070,17 +1165,27 @@ footer span {
             © 2026 <span>Shuba Shree G J</span> |
             B.Tech CSE, REVA University
         </p>
-        <p>Designed with HTML & CSS.</p>
+
+        <p>Designed with HTML, CSS & JavaScript.</p>
     </div>
 </footer>
 
-<!-- MOBILE MENU JAVASCRIPT -->
+<!-- NAVIGATION JAVASCRIPT -->
 <script>
+
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 const navigationItems = navLinks.querySelectorAll("a");
 
+function closeMenu() {
+    navLinks.classList.remove("show");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+    menuToggle.textContent = "☰";
+}
+
 menuToggle.addEventListener("click", function () {
+
     const isOpen = navLinks.classList.toggle("show");
 
     menuToggle.setAttribute("aria-expanded", isOpen);
@@ -1090,26 +1195,66 @@ menuToggle.addEventListener("click", function () {
     );
 
     menuToggle.textContent = isOpen ? "✕" : "☰";
+
 });
 
-navigationItems.forEach(function (link) {
-    link.addEventListener("click", function () {
-        navLinks.classList.remove("show");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-        menuToggle.textContent = "☰";
+navigationItems.forEach(function(link) {
+
+    link.addEventListener("click", function() {
+        closeMenu();
     });
+
 });
 
-document.addEventListener("click", function (event) {
+document.addEventListener("click", function(event) {
+
     if (!navLinks.contains(event.target) &&
         !menuToggle.contains(event.target)) {
-        navLinks.classList.remove("show");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-        menuToggle.textContent = "☰";
+        closeMenu();
     }
+
 });
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+
+});
+
+// Highlight the currently viewed navigation section
+
+const sections = document.querySelectorAll("section[id]");
+
+const observer = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+
+            navigationItems.forEach(function(link) {
+
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + entry.target.id
+                );
+
+            });
+
+        }
+
+    });
+
+}, {
+    threshold: 0.2,
+    rootMargin: "-80px 0px -35% 0px"
+});
+
+sections.forEach(function(section) {
+    observer.observe(section);
+});
+
 </script>
 
 </body>
